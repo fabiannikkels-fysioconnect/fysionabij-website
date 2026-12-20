@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://tjjvenxgxgauyfydywib.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Inloggen – FysioNabij</title>
+<style>
+  :root {
+    --navy: #062B59; --teal: #079BA5; --teal-2: #0BB3BE; --pale: #EAF7FB;
+    --text: #1d2b3a; --muted: #526477; --bg: #ffffff; --card: #ffffff; --line: #d8e4ee;
+    --shadow: 0 10px 30px rgba(6, 43, 89, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --pale: #0f2a45; --text: #e8eef5; --muted: #a9b9c9; --bg: #071a2e; --card: #0f2a45; --line: #1f4266; --shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    h1, h2, h3 { color: #e6eef8 !important; }
+    .logo-wrap { background: #ffffff; border-radius: 18px; padding: 8px 16px; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 60px; }
+  header { padding: 22px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .logo-wrap { display: inline-block; }
+  .logo-wrap img { height: 54px; width: auto; display: block; }
+  a { color: var(--teal); }
+  h1 { color: var(--navy); font-size: 1.7rem; margin: 18px 0 6px; line-height: 1.2; }
+  h2 { color: var(--navy); font-size: 1.25rem; margin: 28px 0 10px; }
+  h3 { color: var(--navy); font-size: 1.05rem; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); margin: 12px 0; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  input { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-2); outline-offset: 2px; }
+  button, .btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; color: #fff; background: linear-gradient(90deg, var(--teal-2), var(--teal)); text-decoration: none; display: inline-block; }
+  button.secondary { background: transparent; color: var(--navy); border: 2px solid var(--line); padding: 8px 18px; }
+  @media (prefers-color-scheme: dark) { button.secondary { color: #e6eef8; } }
+  button[disabled] { opacity: .6; cursor: default; }
+  .btn-video { margin-top: 10px; padding: 9px 18px; font-size: .95rem; }
+  .error { background: #fdecec; color: #8a1f1f; border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+  .pill { display: inline-block; background: var(--pale); color: var(--teal); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 700; margin-left: 6px; }
+  .item { border-top: 1px solid var(--line); padding: 14px 0; }
+  .item:first-of-type { border-top: 0; }
+  .item p { margin: 4px 0 0; }
+  [hidden] { display: none !important; }
+  .note { font-size: .9rem; color: var(--muted); margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo-wrap" href="index.html" aria-label="Naar de startpagina van FysioNabij"><img src="app_logo.png" alt="FysioNabij – Samen sterker."></a>
+    <button id="logout" class="secondary" type="button" hidden>Uitloggen</button>
+  </header>
+
+  <main>
+    <!-- Inloggen -->
+    <section id="view-login">
+      <h1>Inloggen</h1>
+      <p class="muted">Log in met hetzelfde e-mailadres en wachtwoord als in de app.</p>
+      <form id="login-form" class="card" novalidate>
+        <label for="email">E-mailadres</label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required>
+        <label for="password">Wachtwoord</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <div id="login-error" class="error" role="alert" hidden></div>
+        <p style="margin-top:18px"><button id="login-btn" type="submit">Inloggen</button></p>
+      </form>
+      <p class="note">Nog geen account? Maak die aan in de app met de uitnodigingscode van je fysiotherapeut. Daarna kun je ook hier inloggen.</p>
+    </section>
+
+    <!-- Na inloggen -->
+    <section id="view-home" hidden>
+      <h1 id="welcome">Welkom</h1>
+      <p id="practice" class="muted"></p>
+      <div id="content"></div>
+      <p class="note">Voor het afvinken van oefeningen, je pijnscore en de chat met je praktijk gebruik je de app.</p>
+    </section>
+  </main>
+</div>
+<script src="supabase.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>
